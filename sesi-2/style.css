@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #222;
+            line-height: 1.5;
+        }
+
+        img { display: block; max-width: 100%; height: auto; }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        section { padding: 40px 0; }
+
+        /* Navbar */
+        .navbar { border-bottom: 1px solid #ccc; }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+        }
+        .menu { display: flex; gap: 20px; }
+
+        /* Hero */
+        .hero { padding: 40px 0; }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .hero h2 { margin-bottom: 12px; }
+        .hero p { margin-bottom: 16px; }
+        .hero button { padding: 8px 16px; cursor: pointer; }
+
+        /* Section title */
+        .section-title { text-align: center; margin-bottom: 24px; }
+        .section-title p { color: #666; }
+
+        /* Biodata grid */
+        .biodata-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .biodata-box {
+            background: #eee;
+            padding: 24px 15px;
+            text-align: center;
+        }
+
+        /* Portofolio grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .card-body { margin-top: 12px; }
+        .card-body p { font-size: 14px; }
+
+        /* Tablet */
+        @media (min-width: 600px) {
+            .biodata-grid { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Desktop */
+        @media (min-width: 992px) {
+            .hero .container { grid-template-columns: 1fr 1fr; }
+            .biodata-grid { grid-template-columns: repeat(3, 1fr); }
+            .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+        }
