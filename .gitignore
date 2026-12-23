@@ -1,1 +1,4 @@
 .DS_Store
+.env
+/secret/
+/sesi-8/uploads/products/
