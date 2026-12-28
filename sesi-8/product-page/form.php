@@ -34,8 +34,24 @@
         </div>
         <div class="mb-3">
             <label class="form-label" for="price">Harga</label>
-            <input class="form-control" type="number" id="price" name="price" min="0" max="9999999999.99" step="0.01" value="<?= escape($product['price']) ?>" required>
+            <?php 
+                $product['price'] = isset($product['price']) ? (int) $product['price'] : 0;
+             ?>
+            <input class="form-control" type="number" id="price" name="price" min="0" max="9999999999" value="<?= escape($product['price']) ?>" required>
         </div>
+        <script>
+            {
+                const price = document.getElementById('price');
+                const validatePrice = () => {
+                    price.setCustomValidity('');
+                    if (!price.validity.valid) {
+                        price.setCustomValidity('Masukkan harga berupa bilangan bulat antara 0 dan 9999999999.');
+                    }
+                };
+                price.addEventListener('input', validatePrice);
+                price.addEventListener('invalid', validatePrice);
+            }
+        </script>
         <div class="mb-3">
             <label class="form-label" for="quantity">Stok</label>
             <input class="form-control" type="number" id="quantity" name="quantity" min="0" max="2147483647" step="1" value="<?= escape($product['quantity']) ?>" required>

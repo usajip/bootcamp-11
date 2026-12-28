@@ -24,6 +24,26 @@ $message = is_string($status) ? ($messages[$status] ?? '') : '';
         <div class="alert alert-success" role="status"><?= escape($message) ?></div>
     <?php endif; ?>
     <a class="btn btn-primary mb-3" href="create.php">Tambah Produk</a>
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-5">
+            <label class="form-label" for="search">Cari produk</label>
+            <input class="form-control" type="search" id="search" name="search" value="<?= escape($search) ?>" placeholder="Nama atau deskripsi produk">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="category">Kategori</label>
+            <select class="form-select" id="category" name="category">
+                <option value="">Semua kategori</option>
+                <option value="none" <?= $category === 'none' ? 'selected' : '' ?>>Tanpa kategori</option>
+                <?php foreach ($categories as $item): ?>
+                    <option value="<?= escape($item['id']) ?>" <?= $category === (string) $item['id'] ? 'selected' : '' ?>><?= escape($item['name']) ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <div class="col-md-auto">
+            <button class="btn btn-primary" type="submit">Cari</button>
+            <a class="btn btn-outline-secondary" href="index.php">Reset</a>
+        </div>
+    </form>
     <div class="table-responsive">
         <table class="table table-bordered align-middle">
             <thead>
@@ -55,11 +75,20 @@ $message = is_string($status) ? ($messages[$status] ?? '') : '';
                 </tr>
             <?php endforeach; ?>
             <?php if (!$products): ?>
-                <tr><td colspan="7">Belum ada produk.</td></tr>
+                <tr><td colspan="7"><?= $search !== '' || $category !== '' ? 'Tidak ada produk yang sesuai.' : 'Belum ada produk.' ?></td></tr>
             <?php endif; ?>
             </tbody>
         </table>
     </div>
+    <nav class="d-flex flex-wrap align-items-center gap-3" aria-label="Navigasi halaman produk">
+        <span>Halaman <?= $page ?> dari <?= $totalPages ?> (<?= $totalProducts ?> produk)</span>
+        <?php if ($page > 1): ?>
+            <a class="btn btn-outline-primary" href="?<?= escape(http_build_query(['search' => $search, 'category' => $category, 'page' => $page - 1])) ?>">Sebelumnya</a>
+        <?php endif; ?>
+        <?php if ($page < $totalPages): ?>
+            <a class="btn btn-outline-primary" href="?<?= escape(http_build_query(['search' => $search, 'category' => $category, 'page' => $page + 1])) ?>">Berikutnya</a>
+        <?php endif; ?>
+    </nav>
 </main>
 </body>
 </html>

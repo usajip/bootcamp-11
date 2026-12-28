@@ -52,13 +52,11 @@ try {
             </a>
             
             <div class="d-flex align-items-center gap-2">
-                <button class="btn btn-outline-primary position-relative rounded-pill px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                <a class="btn btn-outline-primary rounded-pill px-3 py-2" href="orders.php">Pesanan</a>
+                <a class="btn btn-outline-primary rounded-pill px-3 py-2" href="cart.php">
                     <i class="bi bi-cart3 me-1"></i>
-                    <span class="d-none d-sm-inline">Keranjang</span>
-                    <span id="cartBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                        0
-                    </span>
-                </button>
+                    <span>Keranjang</span>
+                </a>
             </div>
         </div>
     </nav>
@@ -182,76 +180,10 @@ try {
         </div>
     </footer>
 
-    <!-- Modal Detail Produk -->
-    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content rounded-4 border-0 shadow">
-                <div class="modal-header border-bottom-0 pb-0">
-                    <span id="modalCategory" class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">Kategori</span>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body p-4">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-md-6">
-                            <img id="modalImage" src="" alt="Product Image" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 320px;">
-                        </div>
-                        <div class="col-md-6">
-                            <h3 id="modalTitle" class="fw-bold mb-2">Nama Produk</h3>
-                            <h4 id="modalPrice" class="text-primary fw-bold mb-3">Rp 0</h4>
-                            <p id="modalDescription" class="text-muted mb-4">Deskripsi lengkap produk.</p>
-                            <div class="d-grid gap-2">
-                                <button id="modalAddToCartBtn" type="button" class="btn btn-primary btn-lg rounded-pill">
-                                    <i class="bi bi-cart-plus me-2"></i>Tambah ke Keranjang
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Offcanvas Keranjang Belanja -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
-        <div class="offcanvas-header border-bottom">
-            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
-                <i class="bi bi-cart3 me-2 text-primary"></i>Keranjang Belanja
-            </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body d-flex flex-column">
-            <div id="cartItemsList" class="flex-grow-1 overflow-auto">
-                <p class="text-muted text-center my-5">Keranjang belanja masih kosong.</p>
-            </div>
-            <div class="border-top pt-3 mt-3">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="text-muted">Total Belanja:</span>
-                    <span id="cartTotalPrice" class="fs-5 fw-bold text-primary">Rp 0</span>
-                </div>
-                <button id="checkoutBtn" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold" disabled>
-                    Simulasi Checkout
-                </button>
-                <p class="text-muted small mt-2 mb-0">Checkout ini hanya simulasi dan tidak menyimpan pesanan.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification Container -->
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="liveToast" class="toast align-items-center text-bg-dark border-0 rounded-3" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body" id="toastMessage">
-                    Produk ditambahkan ke keranjang!
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    </div>
-
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script type="application/json" id="catalogData"><?= $catalogJson ?></script>
-    <script src="catalog.js"></script>
+    <script src="catalog.js?v=<?= hash_file('sha256', __DIR__ . '/catalog.js') ?>"></script>
 </body>
 </html>

@@ -12,8 +12,7 @@
             selectedCategory: "all",
             sortBy: "default",
             currentPage: 1,
-            itemsPerPage: 12,
-            cart: []
+            itemsPerPage: 12
         };
 
         // --- ELEMEN DOM ---
@@ -32,16 +31,6 @@
         const paginationList = document.getElementById("paginationList");
         const resetAllBtn = document.getElementById("resetAllBtn");
 
-        // Elemen Modal & Keranjang
-        const productDetailModal = new bootstrap.Modal(document.getElementById("productDetailModal"));
-        const toastEl = document.getElementById("liveToast");
-        const toastBootstrap = new bootstrap.Toast(toastEl, { delay: 2500 });
-        const toastMessage = document.getElementById("toastMessage");
-        const cartBadge = document.getElementById("cartBadge");
-        const cartItemsList = document.getElementById("cartItemsList");
-        const cartTotalPrice = document.getElementById("cartTotalPrice");
-        const checkoutBtn = document.getElementById("checkoutBtn");
-
         // --- HELPER: FORMAT RUPIAH ---
         function formatRupiah(number) {
             return new Intl.NumberFormat("id-ID", {
@@ -50,12 +39,6 @@
                 minimumFractionDigits: 0,
                 maximumFractionDigits: 2
             }).format(number);
-        }
-
-        // --- HELPER: TAMPILKAN TOAST ---
-        function showToast(message) {
-            toastMessage.textContent = message;
-            toastBootstrap.show();
         }
 
         // --- INISIALISASI KATEGORI DINAMIS ---
@@ -191,12 +174,7 @@
                             <p class="product-desc" title="${escapeHtml(product.description)}">${escapeHtml(product.description)}</p>
                             <div class="product-price">${formatRupiah(product.price)}</div>
                             <div class="d-flex gap-2 mt-auto">
-                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 btn-detail" data-id="${product.id}">
-                                    Detail
-                                </button>
-                                <button type="button" class="btn btn-primary btn-sm rounded-pill flex-grow-1 fw-medium btn-add-cart" data-id="${product.id}">
-                                    <i class="bi bi-cart-plus me-1"></i> Beli
-                                </button>
+                                <a class="btn btn-primary btn-sm rounded-pill flex-grow-1 fw-medium" href="product.php?id=${product.id}">Lihat Produk</a>
                             </div>
                         </div>
                     </div>
@@ -207,9 +185,6 @@
                 }, { once: true });
                 productGrid.appendChild(col);
             });
-
-            // Pasang event listener untuk tombol Detail dan Beli pada kartu
-            attachCardEvents();
 
             // Render navigasi pagination
             renderPagination(totalItems, totalPages);
@@ -290,123 +265,6 @@
             document.querySelector(".control-panel").scrollIntoView({ behavior: "smooth", block: "start" });
         }
 
-        function attachCardEvents() {
-            document.querySelectorAll(".btn-detail").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    const id = parseInt(e.currentTarget.dataset.id);
-                    openProductDetail(id);
-                });
-            });
-
-            document.querySelectorAll(".btn-add-cart").forEach(btn => {
-                btn.addEventListener("click", (e) => {
-                    const id = parseInt(e.currentTarget.dataset.id);
-                    addToCart(id);
-                });
-            });
-        }
-
-        // --- MODAL DETAIL PRODUK ---
-        function openProductDetail(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            document.getElementById("modalCategory").textContent = product.category;
-            const modalImage = document.getElementById("modalImage");
-            modalImage.onerror = () => {
-                modalImage.onerror = null;
-                modalImage.src = "product-placeholder.svg";
-            };
-            modalImage.src = product.image;
-            modalImage.alt = product.name;
-            document.getElementById("modalTitle").textContent = product.name;
-            document.getElementById("modalPrice").textContent = formatRupiah(product.price);
-            document.getElementById("modalDescription").textContent = product.description;
-
-            const modalAddBtn = document.getElementById("modalAddToCartBtn");
-            modalAddBtn.onclick = () => {
-                addToCart(product.id);
-                productDetailModal.hide();
-            };
-
-            productDetailModal.show();
-        }
-
-        // --- FITUR KERANJANG BELANJA ---
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const existingItem = state.cart.find(item => item.id === productId);
-            if (existingItem) {
-                existingItem.qty += 1;
-            } else {
-                state.cart.push({ ...product, qty: 1 });
-            }
-
-            updateCartUI();
-            showToast(`"${product.name}" ditambahkan ke keranjang!`);
-        }
-
-        function removeFromCart(productId) {
-            state.cart = state.cart.filter(item => item.id !== productId);
-            updateCartUI();
-        }
-
-        function changeCartQty(productId, delta) {
-            const item = state.cart.find(i => i.id === productId);
-            if (!item) return;
-
-            item.qty += delta;
-            if (item.qty <= 0) {
-                removeFromCart(productId);
-            } else {
-                updateCartUI();
-            }
-        }
-
-        function updateCartUI() {
-            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-            cartBadge.textContent = totalItems;
-            cartTotalPrice.textContent = formatRupiah(totalPrice);
-            checkoutBtn.disabled = state.cart.length === 0;
-
-            if (state.cart.length === 0) {
-                cartItemsList.innerHTML = `
-                    <div class="text-center text-muted my-5 py-4">
-                        <i class="bi bi-cart-x display-4 opacity-50 d-block mb-2"></i>
-                        <p class="mb-0">Keranjang belanja masih kosong.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            cartItemsList.innerHTML = state.cart.map(item => `
-                <div class="d-flex align-items-center gap-3 border-bottom py-3">
-                    <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" class="rounded-3 object-fit-cover" style="width: 60px; height: 60px;">
-                    <div class="flex-grow-1 min-w-0">
-                        <h6 class="mb-1 text-truncate small fw-semibold">${escapeHtml(item.name)}</h6>
-                        <div class="text-primary small fw-bold">${formatRupiah(item.price)}</div>
-                        <div class="d-flex align-items-center gap-2 mt-1">
-                            <button class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="changeCartQty(${item.id}, -1)">-</button>
-                            <span class="small fw-semibold">${item.qty}</span>
-                            <button class="btn btn-outline-secondary btn-sm py-0 px-2" onclick="changeCartQty(${item.id}, 1)">+</button>
-                        </div>
-                    </div>
-                    <button class="btn btn-link text-danger p-1" onclick="removeFromCart(${item.id})" title="Hapus">
-                        <i class="bi bi-trash"></i>
-                    </button>
-                </div>
-            `).join("");
-            cartItemsList.querySelectorAll("img").forEach(image => {
-                image.addEventListener("error", event => {
-                    event.currentTarget.src = "product-placeholder.svg";
-                }, { once: true });
-            });
-        }
-
         // --- EVENT LISTENERS KONTROL ---
         searchInput.addEventListener("input", (e) => {
             state.searchQuery = e.target.value;
@@ -458,19 +316,8 @@
             renderProducts();
         });
 
-        checkoutBtn.addEventListener("click", () => {
-            const offcanvasEl = document.getElementById("cartOffcanvas");
-            const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
-            if (offcanvasInstance) offcanvasInstance.hide();
-
-            state.cart = [];
-            updateCartUI();
-            showToast("Simulasi checkout selesai. Pesanan tidak disimpan.");
-        });
-
         // --- JALANKAN SAAT HALAMAN DIMUAT ---
         document.addEventListener("DOMContentLoaded", () => {
             initCategories();
             renderProducts();
-            updateCartUI();
         });
